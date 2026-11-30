@@ -1,0 +1,323 @@
+/* ---------- Breadcrumb ---------- */
+.breadcrumb {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.35rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  font-size: 0.8125rem;
+  color: var(--color-text-secondary);
+}
+
+.breadcrumb li {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  min-width: 0;
+}
+
+.breadcrumb a:hover {
+  color: var(--color-primary);
+}
+
+.breadcrumb [aria-current="page"] {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  color: var(--color-text-primary);
+  font-weight: 550;
+}
+
+/* ---------- Profile header ---------- */
+.profile {
+  position: relative;
+  overflow: hidden;
+  border-radius: var(--radius-lg);
+  color: var(--ink-text);
+  background:
+    radial-gradient(60% 140% at 100% 0%, var(--ink-glow), transparent 60%),
+    var(--ink-bg);
+  box-shadow: 0 12px 32px rgba(26, 21, 53, 0.22);
+}
+
+.profile > * {
+  position: relative;
+}
+
+/* Status tags on the dark header get a light lift so they stay legible */
+.profile [class*="badge"] {
+  background: rgba(255, 255, 255, 0.1);
+  filter: brightness(1.45) saturate(0.9);
+}
+
+.profileBody {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem 1.5rem;
+  flex-wrap: wrap;
+  padding: 1rem 1.125rem;
+}
+
+.identity {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  min-width: 0;
+}
+
+.identityText {
+  display: grid;
+  gap: 0.35rem;
+  min-width: 0;
+}
+
+.nameRow {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.35rem 1rem;
+}
+
+.name {
+  font-size: clamp(1.35rem, 3vw, 1.75rem);
+  font-weight: 650;
+  letter-spacing: -0.03em;
+  line-height: 1.2;
+}
+
+.contact {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.35rem 1rem;
+  font-size: 0.8125rem;
+  color: var(--ink-text-muted);
+}
+
+.profile code {
+  background: rgba(255, 255, 255, 0.06);
+  border-color: var(--ink-line);
+  color: var(--ink-text-muted);
+}
+
+.contactItem {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.contactItem a:hover {
+  color: #ffffff;
+}
+
+.scheduleChip {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.5rem 0.8rem;
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  border-radius: var(--radius-md);
+  background: rgba(255, 255, 255, 0.08);
+  color: var(--ink-text);
+  font-size: 0.8125rem;
+  font-weight: 550;
+}
+
+@media (max-width: 560px) {
+  .profile code {
+    display: none;
+  }
+
+  .identity {
+    align-items: flex-start;
+  }
+
+  .scheduleChip {
+    width: 100%;
+    justify-content: center;
+  }
+}
+
+/* ---------- Risk indicators ---------- */
+.riskList {
+  display: grid;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.riskItem {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  padding: 0.5rem 0;
+  border-bottom: 1px solid var(--color-border);
+  font-size: 0.875rem;
+}
+
+.riskItem:first-child {
+  padding-top: 0;
+}
+
+.riskItem:last-child {
+  border-bottom: none;
+  padding-bottom: 0;
+}
+
+.riskLabel {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+  color: var(--color-text-secondary);
+}
+
+.riskValue {
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+
+.good { color: var(--color-success); }
+.warn { color: var(--color-warning); }
+.bad  { color: var(--color-danger); }
+
+/* ---------- Payout form ---------- */
+.fieldset {
+  display: grid;
+  margin: 0;
+  padding: 0;
+  overflow: hidden;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+}
+
+.option {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.55rem 0.8rem;
+  border-top: 1px solid var(--color-border);
+  cursor: pointer;
+  transition: background 140ms ease;
+}
+
+.option:first-of-type {
+  border-top: none;
+}
+
+.option:hover {
+  background: var(--color-surface-muted);
+}
+
+.option:has(input:checked) {
+  background: var(--color-primary-soft);
+  box-shadow: inset 3px 0 0 var(--color-primary);
+}
+
+.option:has(input:focus-visible) {
+  outline: 2px solid var(--color-primary);
+  outline-offset: -2px;
+}
+
+.option:has(input:disabled) {
+  cursor: progress;
+  opacity: 0.7;
+}
+
+.radio {
+  position: absolute;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.radioDot {
+  flex-shrink: 0;
+  display: grid;
+  place-items: center;
+  width: 16px;
+  height: 16px;
+  border: 1.5px solid var(--color-border-strong);
+  border-radius: 50%;
+  transition: border-color 140ms ease;
+}
+
+.option:has(input:checked) .radioDot {
+  border-color: var(--color-primary);
+}
+
+.option:has(input:checked) .radioDot::after {
+  content: "";
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--color-primary);
+}
+
+.optionText {
+  display: grid;
+  flex: 1;
+  min-width: 0;
+}
+
+.optionTitle {
+  font-size: 0.875rem;
+  font-weight: 600;
+}
+
+.optionHint {
+  font-size: 0.75rem;
+  color: var(--color-text-secondary);
+}
+
+.currentTag {
+  font-size: 0.6875rem;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--color-text-secondary);
+}
+
+.fullWidth {
+  width: 100%;
+}
+
+/* ---------- Disputes list ---------- */
+.disputeList {
+  display: grid;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.disputeList li + li {
+  border-top: 1px solid var(--color-border);
+}
+
+.disputeRow {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.55rem 0;
+}
+
+.disputeTitle {
+  display: grid;
+  gap: 0.15rem;
+  min-width: 0;
+  font-size: 0.875rem;
+  font-weight: 600;
+}
+
+.disputeMeta {
+  font-size: 0.75rem;
+  font-weight: 400;
+  color: var(--color-text-secondary);
+  overflow-wrap: anywhere;
+}

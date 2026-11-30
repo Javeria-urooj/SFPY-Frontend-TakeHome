@@ -1,0 +1,187 @@
+.toolbar {
+  display: flex;
+  align-items: flex-end;
+  flex-wrap: wrap;
+  gap: 0.75rem 1.5rem;
+}
+
+/* Tabs grow to fill the row so their underline spans it */
+.toolbar > :first-child {
+  flex: 1 1 320px;
+  min-width: 0;
+}
+
+.search {
+  flex: 0 1 280px;
+  margin-bottom: 4px;
+}
+
+@media (max-width: 640px) {
+  .search {
+    flex-basis: 100%;
+  }
+}
+
+.grid {
+  display: grid;
+  gap: 0.75rem;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 320px), 1fr));
+}
+
+/* ---------- Dispute card ---------- */
+.card {
+  --tone: var(--color-border-strong);
+
+  container: dispute / inline-size;
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  min-width: 0;
+  padding: 0 1rem 1rem;
+  overflow: hidden;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  background: var(--color-surface);
+  transition: border-color 140ms ease, box-shadow 140ms ease;
+}
+
+.card:hover {
+  box-shadow: var(--shadow-pop);
+}
+
+.tone_new           { --tone: var(--color-primary); }
+.tone_investigating { --tone: var(--color-warning); }
+.tone_won           { --tone: var(--color-success); }
+.tone_lost          { --tone: var(--color-danger); }
+
+.cardTop {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  margin: 0 -1rem;
+  padding: 0.6rem 1rem;
+  background: color-mix(in srgb, var(--tone) 11%, var(--color-surface));
+  border-bottom: 1px solid color-mix(in srgb, var(--tone) 16%, var(--color-surface));
+  transition: background 200ms ease;
+}
+
+.cardTop .merchant {
+  color: var(--color-text-primary);
+}
+
+.merchant {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  min-width: 0;
+  font-size: 0.8125rem;
+  font-weight: 550;
+  color: var(--color-text-secondary);
+}
+
+.merchant:hover {
+  color: var(--color-primary);
+}
+
+.reason {
+  font-size: 1rem;
+  font-weight: 650;
+  letter-spacing: -0.015em;
+}
+
+.ids {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem;
+  margin-top: 0.4rem;
+}
+
+/* ---------- Timeline ---------- */
+.timeline {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.75rem;
+  margin: 0;
+  padding: 0.75rem 0 0;
+  border-top: 1px dashed var(--color-border);
+}
+
+.step {
+  display: grid;
+  gap: 0.15rem;
+  min-width: 0;
+}
+
+.step dt {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  font-size: 0.6875rem;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--color-text-secondary);
+}
+
+.step dd {
+  margin: 0;
+  font-size: 0.8125rem;
+  font-weight: 550;
+  font-variant-numeric: tabular-nums;
+}
+
+.pendingStep dd {
+  color: var(--color-text-secondary);
+  font-weight: 400;
+}
+
+.actions {
+  display: grid;
+  gap: 0.4rem;
+}
+
+/* While saving: block further clicks without dimming (the optimistic choice stays visible) */
+.locked {
+  pointer-events: none;
+}
+
+.savingSlot {
+  display: inline-flex;
+  width: 12px;
+  height: 12px;
+  color: var(--color-primary);
+}
+
+.actionsLabel {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  font-size: 0.6875rem;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--color-text-secondary);
+}
+
+/* Card-width aware: status buttons go 2×2 when the card itself is narrow */
+@container dispute (max-width: 400px) {
+  .actions > div {
+    grid-auto-flow: row;
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .actions > div > button:nth-child(3) {
+    border-left: none;
+  }
+
+  .actions > div > button:nth-child(n + 3) {
+    border-top: 1px solid var(--color-border-strong);
+  }
+}
+
+@media (max-width: 640px) {
+  .ids {
+    display: none;
+  }
+}

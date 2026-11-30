@@ -1,0 +1,186 @@
+.detail {
+  display: grid;
+  gap: 1.125rem;
+}
+
+/* ---------- Amount header ---------- */
+.summary {
+  --tone: var(--color-text-secondary);
+
+  position: relative;
+  display: grid;
+  justify-items: start;
+  gap: 0.4rem;
+  padding: 1rem 1.1rem 1.1rem;
+  overflow: hidden;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  background:
+    linear-gradient(135deg, color-mix(in srgb, var(--tone) 9%, transparent), transparent 70%),
+    var(--color-surface-muted);
+}
+
+.summary::before {
+  content: "";
+  position: absolute;
+  inset: 0 auto 0 0;
+  width: 3px;
+  background: var(--tone);
+}
+
+.tone_succeeded     { --tone: var(--color-success); }
+.tone_pending       { --tone: var(--color-warning); }
+.tone_manual_review { --tone: var(--color-warning); }
+.tone_failed        { --tone: var(--color-danger); }
+.tone_refunded      { --tone: var(--color-text-secondary); }
+
+.summaryLabel {
+  font-size: 0.7rem;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--color-text-secondary);
+}
+
+.amount {
+  font-size: 1.75rem;
+  font-weight: 700;
+  letter-spacing: -0.03em;
+  line-height: 1.15;
+  font-variant-numeric: tabular-nums;
+}
+
+.meaning {
+  font-size: 0.8125rem;
+  color: var(--color-text-secondary);
+}
+
+/* ---------- Key/value rows ---------- */
+.fields {
+  display: grid;
+  margin: 0;
+}
+
+.field {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  min-height: 40px;
+  padding: 0.4rem 0;
+  border-bottom: 1px solid var(--color-border);
+  font-size: 0.875rem;
+}
+
+.field:last-child {
+  border-bottom: none;
+}
+
+.field dt {
+  color: var(--color-text-secondary);
+}
+
+.field dd {
+  margin: 0;
+  min-width: 0;
+  font-weight: 550;
+  text-align: right;
+}
+
+.merchant {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  color: var(--color-primary);
+}
+
+.merchant:hover {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.cardValue {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+}
+
+.cardValue svg {
+  color: var(--color-text-secondary);
+}
+
+.copy {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0;
+  border: none;
+  background: none;
+  color: var(--color-text-secondary);
+  cursor: pointer;
+}
+
+.copy:hover {
+  color: var(--color-primary);
+}
+
+/* ---------- Dispute ---------- */
+.section {
+  display: grid;
+  gap: 0.5rem;
+}
+
+.sectionTitle {
+  font-size: 0.7rem;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--color-text-secondary);
+}
+
+.dispute {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  padding: 0.7rem 0.85rem;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  transition: border-color 140ms ease, background 140ms ease;
+}
+
+.dispute:hover {
+  border-color: var(--color-primary-line);
+  background: var(--color-primary-soft);
+}
+
+.disputeText {
+  display: grid;
+  gap: 0.1rem;
+  min-width: 0;
+}
+
+.disputeReason {
+  font-size: 0.875rem;
+  font-weight: 600;
+}
+
+.disputeMeta {
+  font-size: 0.75rem;
+  color: var(--color-text-secondary);
+}
+
+.none {
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+  padding: 0.7rem 0.85rem;
+  border: 1px dashed var(--color-border-strong);
+  border-radius: var(--radius-md);
+  font-size: 0.8125rem;
+  color: var(--color-text-secondary);
+}
+
+.none svg {
+  color: var(--color-success);
+}

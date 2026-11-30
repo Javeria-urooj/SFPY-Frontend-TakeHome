@@ -1,50 +1,66 @@
-import Link from "next/link";
+import { DashboardHero } from "@/components/dashboard/DashboardHero";
+import { MerchantLookup } from "@/components/dashboard/MerchantLookup";
+import { PortfolioHealth } from "@/components/dashboard/PortfolioHealth";
+import { TransactionExplorer } from "@/components/dashboard/TransactionExplorer";
+import { Card } from "@/components/ui/Card";
+import ui from "@/components/ui/ui.module.css";
+import { getDashboardMetrics, getMerchants } from "@/lib/data";
+import { needsAttention } from "@/lib/domain";
+import { formatCurrency } from "@/lib/format";
 
-export default async function DashboardPage() {
-  return (
-    <main>
-      <h1>Dashboard</h1>
-      <p>
-        Implement summary metrics, transaction filters, and a paginated table that sources data from
-        the mock API. This placeholder exists to show the required file structure.
-      </p>
-      <footer style={{ display: "flex", gap: "1rem" }}>
-        <Link href="/merchants/mrc_001">View Aurora Fashions</Link>
-        <Link href="/disputes">Review disputes</Link>
-      </footer>
-    </main>
-  );
-}
-nc function DashboardPage() {
-  const { merchants, totalVolume, pendingPayout } = await fetchMetrics();
+// Metrics read the in-memory store, which PATCH routes mutate — never prerender statically.
+export const dynamic = "force-dynamic";
+
+export default function DashboardPage() {
+  const metrics = getDashboardMetrics();
+  const merchants = getMerchants();
+  const attentionCount = merchants.filter(needsAttention).length;
 
   return (
-    <main style={{ padding: "2rem", display: "grid", gap: "1.5rem" }}>
-      <header>
-        <h1>Merchant Snapshot Dashboard</h1>
-        <p>Use this space to highlight real metrics, filters, and table-driven insights.</p>
-      </header>
+    <>
+      <DashboardHero
+        merchantCount={metrics.merchantCount}
+        needsAttention={attentionCount}
+        openDisputes={metrics.openDisputes}
+      />
 
-      <section style={{ display: "grid", gap: "1rem", gridTemplateColumns: "repeat(auto-fill, minmax(220px, 1fr))" }}>
-        <Card title="Total Volume" value={`PKR ${totalVolume.toLocaleString()}`} helperText="Sum of processed volume across merchants" />
-        <Card title="Pending Payout" value={`PKR ${pendingPayout.toLocaleString()}`} helperText="Outstanding funds awaiting settlement" />
-        <Card title="Active Merchants" value={merchants.length} helperText="Count of merchants returned via API" />
+      <section className={ui.metrics} aria-label="Aggregate metrics">
+        <Card
+          title="Total volume"
+          value={formatCurrency(metrics.totalVolume)}
+          helperText="Processed across all merchants"
+          icon="trendUp"
+          tone="violet"
+        />
+        <Card
+          title="Pending payout"
+          value={formatCurrency(metrics.pendingPayout)}
+          helperText="Funds awaiting settlement"
+          icon="wallet"
+          tone="teal"
+        />
+        <Card
+          title="Active merchants"
+          value={metrics.activeMerchants}
+          helperText={`of ${metrics.merchantCount} in portfolio`}
+          icon="store"
+          tone="amber"
+        />
+        <Card
+          title="Open disputes"
+          value={metrics.openDisputes}
+          helperText="New or investigating cases"
+          icon="shield"
+          tone="rose"
+        />
       </section>
 
-      <section>
-        <h2>Next Steps for Candidates</h2>
-        <ul>
-          <li>Replace this placeholder layout with a responsive grid.</li>
-          <li>Introduce a transaction table that supports pagination, sorting, and filtering.</li>
-          <li>Use React Query or another data layer to hydrate client components with transaction data.</li>
-          <li>Highlight merchants in edge cases (e.g., suspended accounts, no volume yet) with contextual UI.</li>
-        </ul>
-      </section>
+      <div className={ui.splitEven}>
+        <MerchantLookup />
+        <PortfolioHealth merchants={merchants} />
+      </div>
 
-      <footer style={{ display: "flex", gap: "1rem" }}>
-        <Link href="/merchants/mrc_001">View Aurora Fashions</Link>
-        <Link href="/disputes">Review disputes</Link>
-      </footer>
-    </main>
+      <TransactionExplorer />
+    </>
   );
 }
