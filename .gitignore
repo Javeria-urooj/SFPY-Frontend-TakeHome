@@ -15,3 +15,6 @@ yarn-error.log*
 
 # Testing / coverage
 coverage
+
+# TypeScript incremental build cache
+*.tsbuildinfo
