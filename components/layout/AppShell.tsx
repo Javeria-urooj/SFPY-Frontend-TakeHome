@@ -1,7 +1,6 @@
 "use client";
 
 import clsx from "clsx";
-import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useMerchantMap } from "@/hooks/queries";
@@ -10,6 +9,7 @@ import { useAppStore } from "@/store/useAppStore";
 import { Avatar } from "@/components/ui/Avatar";
 import { Icon, type IconName } from "@/components/ui/Icon";
 import { Toaster } from "@/components/ui/Toaster";
+import { SafepayLogo } from "./SafepayLogo";
 import { TopLoader } from "./TopLoader";
 import styles from "./AppShell.module.css";
 
@@ -37,14 +37,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
     <div className={styles.shell}>
       <aside className={styles.sidebar}>
         <Link href="/" className={styles.brand} aria-label="Safepay Merchant Snapshot home">
-          <Image
-            src="/branding/safepay-logo-dark.svg"
-            alt="Safepay"
-            width={140}
-            height={42}
-            priority
-            className={styles.brandLogo}
-          />
+          <SafepayLogo className={styles.brandLogo} />
           <span className={styles.brandProduct}>Merchant Snapshot</span>
         </Link>
 
