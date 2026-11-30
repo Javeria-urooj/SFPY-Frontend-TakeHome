@@ -1,0 +1,75 @@
+/* Metric cell — designed to sit inside the `.metrics` strip (ui.module.css). */
+.card {
+  --tone: var(--accent-violet);
+
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+  min-width: 0;
+  padding: 0.875rem 1rem 1rem;
+  background: var(--color-surface);
+}
+
+.violet { --tone: var(--accent-violet); }
+.teal   { --tone: var(--accent-teal); }
+.amber  { --tone: var(--accent-amber); }
+.rose   { --tone: var(--accent-rose); }
+
+.top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+}
+
+.title {
+  font-size: 0.8125rem;
+  font-weight: 550;
+  color: var(--color-text-secondary);
+}
+
+.icon {
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  width: 28px;
+  height: 28px;
+  border-radius: 8px;
+  color: var(--tone);
+  background: color-mix(in srgb, var(--tone) 12%, transparent);
+}
+
+.card {
+  position: relative;
+}
+
+.card::after {
+  content: "";
+  position: absolute;
+  left: 1rem;
+  bottom: 0;
+  width: 28px;
+  height: 2px;
+  border-radius: 2px 2px 0 0;
+  background: var(--tone);
+}
+
+.value {
+  font-size: clamp(1.25rem, 2.2vw, 1.45rem);
+  font-weight: 650;
+  letter-spacing: -0.03em;
+  line-height: 1.15;
+  font-variant-numeric: tabular-nums;
+  overflow-wrap: anywhere;
+}
+
+.helper {
+  font-size: 0.8125rem;
+  color: var(--color-text-secondary);
+}
+
+@media (max-width: 640px) {
+  .helper {
+    display: none;
+  }
+}

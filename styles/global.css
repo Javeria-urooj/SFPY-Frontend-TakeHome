@@ -1,10 +1,190 @@
-:root {
+/* ------------------------------------------------------------------
+   Safepay design tokens
+   Safepay violet with a deep ink sidebar/hero, tinted accents, calm surfaces.
+   ------------------------------------------------------------------ */
+
+:root,
+[data-theme="light"] {
   color-scheme: light;
+
+  /* Brand */
+  --color-primary: #6246ea;
+  --color-primary-hover: #5236d8;
+  --color-primary-soft: rgba(98, 70, 234, 0.09);
+  --color-primary-line: rgba(98, 70, 234, 0.35);
+
+  /* Semantic */
+  --color-success: #17905f;
+  --color-warning: #c27412;
+  --color-danger: #d14343;
+  --color-info: #3b7dd8;
+  --color-success-soft: rgba(23, 144, 95, 0.1);
+  --color-warning-soft: rgba(194, 116, 18, 0.11);
+  --color-danger-soft: rgba(209, 67, 67, 0.09);
+
+  /* Accent palette (metric tiles, avatars, panel icons) */
+  --accent-violet: #6246ea;
+  --accent-teal: #138a7b;
+  --accent-amber: #c27412;
+  --accent-rose: #cc4b72;
+  --accent-blue: #3b7dd8;
+
+  /* Surfaces */
+  --color-background: #f4f3f9;
+  --color-surface: #ffffff;
+  --color-surface-muted: #f8f7fc;
+  --color-border: #e7e4f0;
+  --color-border-strong: #d5d0e3;
+  --color-chip-bg: #efedf7;
+
+  /* Text */
+  --color-text-primary: #1c1830;
+  --color-text-secondary: #6b6680;
+  --color-text-on-brand: #ffffff;
+
+  /* Deep ink (sidebar, hero, profile header) — same in both themes */
+  --ink-bg: #1a1535;
+  --ink-bg-raised: #241d47;
+  --ink-text: #f3f1ff;
+  --ink-text-muted: rgba(243, 241, 255, 0.62);
+  --ink-line: rgba(255, 255, 255, 0.09);
+  --ink-glow: rgba(142, 107, 255, 0.35);
+
+  /* Elevation & shape */
+  --shadow-card: 0 1px 2px rgba(28, 24, 48, 0.04), 0 4px 14px rgba(28, 24, 48, 0.04);
+  --shadow-pop: 0 14px 36px rgba(28, 24, 48, 0.14);
+  --radius-sm: 6px;
+  --radius-md: 10px;
+  --radius-lg: 14px;
+
+  /* Layout */
+  --sidebar-width: 224px;
+  --content-max: 1200px;
+  --space-section: 1.125rem;
+}
+
+[data-theme="dark"] {
+  color-scheme: dark;
+
+  --color-primary: #a594ff;
+  --color-primary-hover: #b8abff;
+  --color-primary-soft: rgba(165, 148, 255, 0.12);
+  --color-primary-line: rgba(165, 148, 255, 0.4);
+  --color-text-on-brand: #16122b;
+
+  --color-success: #5fd0a0;
+  --color-warning: #e7ac5c;
+  --color-danger: #f08a86;
+  --color-info: #8ab6f0;
+  --color-success-soft: rgba(95, 208, 160, 0.12);
+  --color-warning-soft: rgba(231, 172, 92, 0.12);
+  --color-danger-soft: rgba(240, 138, 134, 0.12);
+
+  --accent-violet: #a594ff;
+  --accent-teal: #5cc8b8;
+  --accent-amber: #e7ac5c;
+  --accent-rose: #ef8fae;
+  --accent-blue: #8ab6f0;
+
+  --color-background: #0f0d19;
+  --color-surface: #18152a;
+  --color-surface-muted: #1c1930;
+  --color-border: #2a2640;
+  --color-border-strong: #3a3554;
+  --color-chip-bg: #241f3a;
+
+  --color-text-primary: #ecebf5;
+  --color-text-secondary: #a29db8;
+
+  --ink-bg: #120f24;
+  --ink-bg-raised: #1c1838;
+
+  --shadow-card: none;
+  --shadow-pop: 0 14px 36px rgba(0, 0, 0, 0.5);
+}
+
+/* ------------------------------------------------------------------
+   Base
+   ------------------------------------------------------------------ */
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  min-height: 100%;
+}
+
+/* 15px base gives a denser, dashboard-like scale; every rem value follows it */
+html {
+  font-size: 15px;
 }
 
 body {
+  font-family: var(--font-sans), system-ui, -apple-system, "Segoe UI", sans-serif;
+  background: var(--color-background);
+  color: var(--color-text-primary);
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+  transition: background-color 200ms ease, color 200ms ease;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+button,
+input,
+select {
+  font: inherit;
+  color: inherit;
+}
+
+h1,
+h2,
+h3,
+h4,
+p {
   margin: 0;
-  font-family: "Inter", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
-  background: var(--surface, #f5f6fa);
-  color: var(--text-primary, #101828);
+}
+
+code {
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 0.8em;
+  padding: 0.1rem 0.35rem;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-sm);
+  background: var(--color-surface-muted);
+  color: var(--color-text-secondary);
+}
+
+:focus-visible {
+  outline: 2px solid var(--color-primary);
+  outline-offset: 2px;
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
 }

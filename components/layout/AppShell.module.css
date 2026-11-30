@@ -1,0 +1,256 @@
+.shell {
+  display: grid;
+  grid-template-columns: var(--sidebar-width) minmax(0, 1fr);
+  min-height: 100vh;
+}
+
+/* ---------- Sidebar ---------- */
+.sidebar {
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+  padding: 1rem 0.75rem;
+  overflow-y: auto;
+  background:
+    radial-gradient(120% 50% at 0% 0%, var(--ink-glow), transparent 60%),
+    var(--ink-bg);
+  color: var(--ink-text-muted);
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+  padding: 0.25rem 0.5rem;
+}
+
+.brandMark {
+  border-radius: 9px;
+  box-shadow: 0 4px 14px rgba(98, 70, 234, 0.45);
+}
+
+.brandText {
+  display: grid;
+  line-height: 1.2;
+}
+
+.brandName {
+  font-size: 0.975rem;
+  font-weight: 650;
+  letter-spacing: -0.01em;
+  color: var(--ink-text);
+}
+
+.brandProduct {
+  font-size: 0.75rem;
+  color: var(--ink-text-muted);
+}
+
+.nav {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.navHeading {
+  margin: 1rem 0 0.4rem;
+  padding: 0 0.6rem;
+  font-size: 0.6875rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: rgba(243, 241, 255, 0.38);
+}
+
+.navHeading:first-child {
+  margin-top: 0;
+}
+
+.navLink {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  height: 34px;
+  padding: 0 0.6rem;
+  border-radius: var(--radius-md);
+  color: var(--ink-text-muted);
+  font-size: 0.875rem;
+  font-weight: 550;
+  transition: background 140ms ease, color 140ms ease;
+}
+
+.navLink:hover {
+  background: rgba(255, 255, 255, 0.06);
+  color: var(--ink-text);
+}
+
+.navLinkActive,
+.navLinkActive:hover {
+  background: rgba(165, 148, 255, 0.18);
+  color: var(--ink-text);
+}
+
+.navLinkActive svg {
+  color: #b9a9ff;
+}
+
+.truncate {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.sidebarFooter {
+  margin-top: auto;
+}
+
+.themeSwitch {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  padding: 3px;
+  border: 1px solid var(--ink-line);
+  border-radius: var(--radius-md);
+  background: rgba(255, 255, 255, 0.04);
+}
+
+.themeOption {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.4rem;
+  height: 30px;
+  padding: 0 0.6rem;
+  border: none;
+  border-radius: 6px;
+  background: transparent;
+  color: var(--ink-text-muted);
+  font-size: 0.8125rem;
+  font-weight: 550;
+  cursor: pointer;
+  transition: background 140ms ease, color 140ms ease;
+}
+
+.themeOption[aria-pressed="true"] {
+  background: rgba(255, 255, 255, 0.12);
+  color: var(--ink-text);
+}
+
+/* ---------- Main ---------- */
+.main {
+  min-width: 0;
+}
+
+.content {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-section);
+  width: 100%;
+  max-width: var(--content-max);
+  margin: 0 auto;
+  padding: 1.5rem clamp(1rem, 2.5vw, 2rem) 2.5rem;
+}
+
+/* ---------- Tablet & mobile: sidebar becomes a two-row top bar ---------- */
+@media (max-width: 900px) {
+  .shell {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: auto 1fr;
+  }
+
+  .sidebar {
+    z-index: 40;
+    height: auto;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    grid-template-areas:
+      "brand theme"
+      "nav   nav";
+    align-items: center;
+    gap: 0.5rem 1rem;
+    padding: 0.75rem 1rem 0;
+    overflow: visible;
+    background: var(--ink-bg);
+  }
+
+  .brand {
+    grid-area: brand;
+    padding: 0;
+  }
+
+  .brandProduct {
+    display: none;
+  }
+
+  .sidebarFooter {
+    grid-area: theme;
+    margin: 0;
+  }
+
+  .themeOptionText {
+    display: none;
+  }
+
+  .themeOption {
+    width: 32px;
+    padding: 0;
+  }
+
+  .nav {
+    grid-area: nav;
+    flex-direction: row;
+    gap: 1.25rem;
+    margin: 0 -1rem;
+    padding: 0 1rem;
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+
+  .nav::-webkit-scrollbar {
+    display: none;
+  }
+
+  .navHeading,
+  .recentLink {
+    display: none;
+  }
+
+  .navLink,
+  .navLink:hover,
+  .navLinkActive,
+  .navLinkActive:hover {
+    flex-shrink: 0;
+    height: 40px;
+    padding: 0;
+    border-radius: 0;
+    background: none;
+  }
+
+  .navLinkActive::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    height: 2px;
+    background: #a594ff;
+  }
+
+  .navLink,
+  .navLink:hover {
+    color: var(--ink-text-muted);
+  }
+
+  .navLinkActive,
+  .navLinkActive:hover {
+    color: var(--ink-text);
+  }
+
+  .content {
+    padding-top: 1.25rem;
+    padding-bottom: 2.5rem;
+  }
+}
