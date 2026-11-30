@@ -21,31 +21,23 @@
 }
 
 .brand {
-  display: flex;
-  align-items: center;
-  gap: 0.65rem;
+  display: grid;
+  justify-items: start;
+  gap: 0.35rem;
   padding: 0.25rem 0.5rem;
 }
 
-.brandMark {
-  border-radius: 9px;
-  box-shadow: 0 4px 14px rgba(98, 70, 234, 0.45);
-}
-
-.brandText {
-  display: grid;
-  line-height: 1.2;
-}
-
-.brandName {
-  font-size: 0.975rem;
-  font-weight: 650;
-  letter-spacing: -0.01em;
-  color: var(--ink-text);
+.brandLogo {
+  display: block;
+  height: auto;
+  border-radius: 12px;
+  box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.06);
 }
 
 .brandProduct {
+  padding-left: 0.15rem;
   font-size: 0.75rem;
+  letter-spacing: 0.02em;
   color: var(--ink-text-muted);
 }
 
@@ -183,6 +175,11 @@
 
   .brandProduct {
     display: none;
+  }
+
+  .brandLogo {
+    width: 108px;
+    border-radius: 10px;
   }
 
   .sidebarFooter {

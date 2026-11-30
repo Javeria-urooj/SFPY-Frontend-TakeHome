@@ -38,17 +38,14 @@ export function AppShell({ children }: { children: React.ReactNode }) {
       <aside className={styles.sidebar}>
         <Link href="/" className={styles.brand} aria-label="Safepay Merchant Snapshot home">
           <Image
-            src="/branding/safepay-logo-mark.svg"
-            alt=""
-            width={32}
-            height={32}
+            src="/branding/safepay-logo-dark.svg"
+            alt="Safepay"
+            width={140}
+            height={42}
             priority
-            className={styles.brandMark}
+            className={styles.brandLogo}
           />
-          <span className={styles.brandText}>
-            <span className={styles.brandName}>Safepay</span>
-            <span className={styles.brandProduct}>Merchant Snapshot</span>
-          </span>
+          <span className={styles.brandProduct}>Merchant Snapshot</span>
         </Link>
 
         <nav className={styles.nav} aria-label="Primary">
