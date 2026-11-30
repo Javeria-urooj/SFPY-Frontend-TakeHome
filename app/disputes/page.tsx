@@ -1,6 +1,9 @@
+import type { Metadata } from "next";
 import { DisputeBoard } from "@/components/disputes/DisputeBoard";
 import { Icon } from "@/components/ui/Icon";
 import { PageHeader } from "@/components/ui/PageHeader";
+
+export const metadata: Metadata = { title: "Disputes" };
 
 export default function DisputesPage() {
   return (

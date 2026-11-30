@@ -72,9 +72,13 @@ interface TransactionQuery {
   pageSize?: number;
 }
 
+function clampInt(value: number | undefined, fallback: number, min: number, max: number) {
+  const n = Number.isFinite(value) ? Math.trunc(value as number) : fallback;
+  return Math.min(max, Math.max(min, n));
+}
+
 export function queryTransactions(query: TransactionQuery = {}) {
-  const page = Math.max(1, query.page ?? 1);
-  const pageSize = Math.min(50, Math.max(1, query.pageSize ?? 5));
+  const pageSize = clampInt(query.pageSize, 5, 1, 50);
   const needle = query.q?.trim().toLowerCase();
 
   let filtered = [...transactionsStore];
@@ -103,6 +107,8 @@ export function queryTransactions(query: TransactionQuery = {}) {
   filtered.sort((a, b) => +new Date(b.createdAt) - +new Date(a.createdAt));
 
   const total = filtered.length;
+  const totalPages = Math.max(1, Math.ceil(total / pageSize));
+  const page = clampInt(query.page, 1, 1, totalPages);
   const start = (page - 1) * pageSize;
   const data = filtered.slice(start, start + pageSize);
 
@@ -111,7 +117,7 @@ export function queryTransactions(query: TransactionQuery = {}) {
     page,
     pageSize,
     total,
-    totalPages: Math.max(1, Math.ceil(total / pageSize))
+    totalPages
   };
 }
 

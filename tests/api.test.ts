@@ -22,6 +22,17 @@ describe("GET /api/transactions", () => {
     expect(body.transactions).toHaveLength(1);
     expect(body.transactions.every((t: { status: string }) => t.status === "succeeded")).toBe(true);
   });
+
+  it("falls back to sane values for junk or out-of-range paging", async () => {
+    const junk = await (await getTransactions(new NextRequest(url("/api/transactions?page=abc&pageSize=xyz")))).json();
+    expect(junk.page).toBe(1);
+    expect(junk.pageSize).toBe(5);
+    expect(junk.transactions.length).toBeGreaterThan(0);
+
+    const past = await (await getTransactions(new NextRequest(url("/api/transactions?page=999")))).json();
+    expect(past.page).toBe(past.totalPages);
+    expect(past.transactions.length).toBeGreaterThan(0);
+  });
 });
 
 describe("/api/merchants/[id]", () => {

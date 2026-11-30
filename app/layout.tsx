@@ -12,7 +12,7 @@ const inter = Inter({
 });
 
 export const metadata: Metadata = {
-  title: "Safepay Merchant Snapshot",
+  title: { default: "Safepay Merchant Snapshot", template: "%s · Safepay Merchant Snapshot" },
   description: "Merchant health, payouts, and disputes overview for Safepay success teams",
   icons: {
     icon: "/branding/safepay-logo-mark.svg"

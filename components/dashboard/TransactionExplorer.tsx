@@ -7,6 +7,7 @@ import { downloadCsv, toCsv } from "@/lib/csv";
 import type { Transaction } from "@/lib/data";
 import { formatCurrency, formatDate, titleCase } from "@/lib/format";
 import { useMerchantMap, useTransactions } from "@/hooks/queries";
+import { useDebouncedValue } from "@/hooks/useDebouncedValue";
 import { Avatar } from "@/components/ui/Avatar";
 import { DataTable, type Column } from "@/components/ui/DataTable";
 import { ErrorState } from "@/components/ui/Feedback";
@@ -39,11 +40,18 @@ export function TransactionExplorer() {
   const [selected, setSelected] = useState<Transaction | null>(null);
 
   const { data: merchantList = [], map: merchants } = useMerchantMap();
+  const debouncedQ = useDebouncedValue(q.trim());
 
   const params = useMemo(
     () =>
-      new URLSearchParams({ page: String(page), pageSize: String(PAGE_SIZE), status, merchantId, q }),
-    [page, status, merchantId, q]
+      new URLSearchParams({
+        page: String(page),
+        pageSize: String(PAGE_SIZE),
+        status,
+        merchantId,
+        q: debouncedQ
+      }),
+    [page, status, merchantId, debouncedQ]
   );
 
   const transactionsQuery = useTransactions(params);
