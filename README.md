@@ -1,5 +1,7 @@
 # Safepay Frontend Assignment
 
+**Live demo:** https://sfpy-frontend-take-home.vercel.app/
+
 Welcome to Safepay’s take-home project. Build a **Merchant Snapshot** tool in Next.js 14 + React/TypeScript that can be completed in about one focused day.
 
 ---
@@ -141,6 +143,7 @@ Good luck—make the Merchant Snapshot shine!
 
 ## Known Gaps
 - Mutations reset when the Node process restarts (no durable store).
+- On Vercel each API route can run in its own serverless instance with its own in-memory copy of the data, so on the live demo a change may not appear on other pages after a refresh and resets when instances go idle. Locally (`npm run dev`) changes stay consistent across pages.
 - No E2E/Playwright suite; coverage is unit/integration level.
 - Transaction CSV exports the current page only (not the full filtered set).
 - No pagination on the disputes board (seed set is small).
