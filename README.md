@@ -119,7 +119,7 @@ Good luck—make the Merchant Snapshot shine!
 - Optimistic updates write to the query cache immediately and restore the snapshot on error, with a visible error message.
 - In-memory mutation store instead of writing JSON (ephemeral by design; resets on restart).
 - CSS Modules rather than adding Tailwind, keeping setup minimal.
-- **Branding**: uses the Safepay mark (`public/branding/safepay-logo-mark.svg`) and the brand violet. The violet is slightly deepened (`#6246EA` vs `#633CFF`) and semantic colours desaturated for long-session comfort; the original `styles/theme.ts` object was unused, so tokens now live in one place as CSS variables (needed for runtime dark mode).
+- **Branding**: uses the Safepay dark logo (`public/branding/safepay-logo-dark.svg`, inlined without its background plate so it sits flush in the sidebar), the mark as favicon, and the brand violet. The violet is slightly deepened (`#6246EA` vs `#633CFF`) and semantic colours desaturated for long-session comfort; the original `styles/theme.ts` object was unused, so tokens now live in one place as CSS variables (needed for runtime dark mode).
 - Custom `Select` instead of native `<select>`, because the native open menu is OS-drawn and can't follow the theme.
 
 ## Testing & Verification
