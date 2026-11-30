@@ -1,6 +1,7 @@
 # Safepay Frontend Assignment
 
-**Live demo:** https://sfpy-frontend-take-home.vercel.app/
+**Live demo:** https://sfpy-frontend-take-home.vercel.app/  
+**Video walkthrough (Loom, <3 min):** https://www.loom.com/share/ecd48b9da6a2483f960cfb82458b3c66
 
 Welcome to Safepay’s take-home project. Build a **Merchant Snapshot** tool in Next.js 14 + React/TypeScript that can be completed in about one focused day.
 
@@ -123,10 +124,10 @@ Good luck—make the Merchant Snapshot shine!
 
 ## Testing & Verification
 - `npm install`
-- `npm test` — 27 tests, all passing:
-  - API route handlers (filtering, pagination, PATCH success, 400/404 validation, malformed JSON)
+- `npm test` — 33 tests, all passing:
+  - API route handlers (filtering, pagination incl. junk/out-of-range params, PATCH success, 400/404 validation, malformed JSON)
   - data store mutations and fixtures
-  - domain rules (dispute resolution, guards) and CSV escaping
+  - domain rules (dispute resolution, guards), CSV escaping incl. formula neutralising, search debounce
   - components: `Card`, `DisputeCard` interactions, loading/error primitives
 - `npm run lint` — no warnings or errors
 - `npx tsc --noEmit` — no type errors
